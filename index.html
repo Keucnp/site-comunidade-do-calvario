@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Comunidade do Calvário</title>
+<meta name="description" content="Comunidade do Calvário — fé, comunhão e serviço. Conheça nossos cultos, ministérios e eventos." />
+<link rel="icon" href="logo.ico" />
+<link rel="apple-touch-icon" href="logo.ico" />
+<style>
+  :root {
+    --red: #A11218;
+    --red-dark: #7A0C12;
+    --red-light: #FBE9EA;
+    --white: #FFFFFF;
+    --ink: #1A1A1A;
+    --muted: #5B5B5B;
+    --line: #E7E2E2;
+    --shadow: 0 10px 30px rgba(150, 0, 31, 0.10);
+    --radius: 18px;
+    --max: 1120px;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: var(--white); line-height: 1.6; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; }
+  a { color: var(--red); text-decoration: none; }
+  img { max-width: 100%; }
+  .wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; }
+  .brand { display: flex; align-items: center; gap: .7rem; font-weight: 800; font-size: 1.05rem; color: var(--ink); }
+  .brand .mark {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--red); color: #fff;
+    display: grid; place-items: center; flex: none;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(200,16,46,.35);
+  }
+  .brand .mark img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px; }
+  .brand small { display: block; font-weight: 500; font-size: .72rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  nav.links { display: flex; gap: 1.4rem; align-items: center; }
+  nav.links a { color: var(--ink); font-weight: 600; font-size: .95rem; }
+  nav.links a.btn, nav.links a.btn:hover { color: #fff; }
+  nav.links a:hover { color: var(--red); }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--red); color: #fff; font-weight: 700;
+    padding: .72rem 1.25rem; border-radius: 999px;
+    border: 2px solid var(--red); transition: .2s;
+    cursor: pointer; font-size: .95rem;
+  }
+  .btn:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-1px); }
+  .btn.ghost { background: #fff; color: var(--red); }
+  .btn.ghost:hover { background: var(--red-light); }
+  .menu-toggle { display: none; background: none; border: 0; cursor: pointer; padding: .4rem; }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+    color: #fff;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(255,255,255,.16), transparent 42%),
+      radial-gradient(circle at 12% 88%, rgba(255,255,255,.10), transparent 46%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; padding: 5.5rem 0; display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+  .hero .eyebrow { display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); padding: .35rem .9rem; border-radius: 999px; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1.2rem; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; }
+  .hero p { font-size: 1.12rem; max-width: 46ch; color: rgba(255,255,255,.92); }
+  .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.6rem; }
+  .hero .btn.ghost { background: #fff; color: var(--red); border-color: #fff; }
+  .hero .btn.ghost:hover { background: var(--red-light); }
+
+  .hero-card {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 22px; padding: 1.8rem;
+    backdrop-filter: blur(6px);
+  }
+  .hero-card h3 { color: #fff; font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+  .hero-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .hero-card li { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .9rem; border-bottom: 1px solid rgba(255,255,255,.18); font-size: .98rem; }
+  .hero-card li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .hero-card li span:first-child { color: rgba(255,255,255,.85); }
+  .hero-card li span:last-child { font-weight: 700; }
+
+  /* Sections */
+  section { padding: 4.5rem 0; }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 2.6rem; }
+  .section-head .kicker { color: var(--red); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+  .section-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-top: .4rem; }
+  .section-head p { color: var(--muted); }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .about-grid p { color: #333; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+  .tag { background: var(--red-light); color: var(--red-dark); font-weight: 600; font-size: .85rem; padding: .4rem .9rem; border-radius: 999px; }
+  .about-visual {
+    border-radius: 24px; min-height: 320px; position: relative; overflow: hidden;
+    background: linear-gradient(150deg, var(--red-light), #fff 60%), var(--red-light);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    display: grid; place-items: center;
+  }
+  .about-visual .quote { text-align: center; padding: 2rem; color: var(--red-dark); }
+  .about-visual .quote svg { opacity: .9; }
+  .about-visual .quote p { font-size: 1.25rem; font-weight: 700; margin: .8rem 0 .3rem; }
+  .about-visual .quote small { color: var(--muted); font-weight: 600; }
+
+  /* Cards / ministries */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.8rem; transition: .25s; box-shadow: 0 1px 0 rgba(0,0,0,.02);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #f3c9d0; }
+  .card .icon { width: 50px; height: 50px; border-radius: 14px; background: var(--red-light); color: var(--red); display: grid; place-items: center; margin-bottom: 1rem; }
+  .card h3 { font-size: 1.15rem; }
+  .card p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+  /* Schedule */
+  .schedule { background: #FAF7F7; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .schedule-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .slot { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; border-left: 5px solid var(--red); }
+  .slot .day { font-weight: 800; color: var(--red); text-transform: uppercase; font-size: .8rem; letter-spacing: .06em; }
+  .slot h3 { font-size: 1.25rem; margin: .25rem 0 .3rem; }
+  .slot p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* CTA */
+  .cta { padding: 0 0 4.5rem; }
+  .cta-box {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff; border-radius: 26px; padding: 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-box::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 10%, rgba(255,255,255,.18), transparent 40%); }
+  .cta-box > * { position: relative; z-index: 1; }
+  .cta-box h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+  .cta-box p { color: rgba(255,255,255,.9); max-width: 52ch; margin: 0 auto 1.6rem; }
+
+  /* Footer */
+  footer { background: #141414; color: #cfcfcf; padding: 3rem 0 2rem; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+  footer h4 { color: #fff; font-size: 1rem; margin: 0 0 1rem; }
+  footer a { color: #cfcfcf; }
+  footer a:hover { color: #fff; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .94rem; }
+  .foot-brand { display: flex; align-items: center; gap: .7rem; font-weight: 800; color: #fff; margin-bottom: .8rem; }
+  .foot-brand .mark { width: 40px; height: 40px; border-radius: 11px; background: var(--red); display: grid; place-items: center; color: #fff; }
+  footer p { font-size: .92rem; color: #a9a9a9; }
+  .foot-bottom { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid #2c2c2c; font-size: .85rem; color: #8d8d8d; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; padding: 3.6rem 0; gap: 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .cards, .schedule-grid { grid-template-columns: 1fr 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav.links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; align-items: flex-start; padding: 1rem 1.25rem 1.25rem; border-bottom: 1px solid var(--line); gap: .9rem; }
+    nav.links.open { display: flex; }
+    .menu-toggle { display: inline-flex; }
+    .cards, .schedule-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .hero-card { padding: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Comunidade do Calvário - início">
+      <span class="mark" aria-hidden="true">
+        <img src="logo.ico" alt="Logotipo Comunidade do Calvário" width="42" height="42" />
+      </span>
+      <span>Comunidade do Calvário<small>VIVER E SERVIR</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" id="menuBtn">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#ministerios">Ministérios</a>
+      <a href="#cultos">Cultos</a>
+      <a href="#contato">Contato</a>
+      <a class="btn" href="#contato">Visite-nos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Bem-vindo à comunidade</span>
+        <h1>Um lugar de fé,<br>comunhão e esperança.</h1>
+        <p>Somos a Comunidade do Calvário. Um espaço para crescer na fé, servir ao próximo e caminhar juntos — do jeito que você é.</p>
+        <div class="hero-actions">
+          <a class="btn ghost" href="#cultos">Ver horários dos cultos</a>
+          <a class="btn" href="#contato" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)">Quero participar</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Próximos encontros">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Próximos encontros
+        </h3>
+        <ul>
+          <li><span>Culto de Celebração</span><span>Domingo · 18h</span></li>
+          <li><span>Estudo Bíblico</span><span>Quarta · 20h</span></li>
+          <li><span>Oração</span><span>Sexta · 19h30</span></li>
+          <li><span>Encontro de Jovens</span><span>Sábado · 19h</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Quem somos</span>
+        <h2>Uma família que caminha junto</h2>
+        <p>Mais do que um lugar, um propósito: amar a Deus, servir às pessoas e transformar a comunidade ao nosso redor.</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>A <strong>Comunidade do Calvário</strong> é um espaço de acolhimento onde cada pessoa é bem-vinda. Acreditamos na fé viva, na comunhão sincera e no serviço que transforma vidas.</p>
+          <p>Nosso desejo é que você encontre aqui um lugar para pertencer, crescer e florescer — seja nos cultos, nos pequenos grupos ou nos projetos sociais.</p>
+          <div class="about-tags">
+            <span class="tag">Acolhimento</span>
+            <span class="tag">Ensino bíblico</span>
+            <span class="tag">Comunhão</span>
+            <span class="tag">Serviço</span>
+            <span class="tag">Missão</span>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="quote">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 9h12"/></svg>
+            <p>“Alegrai-vos na esperança,<br>sede pacientes na tribulação,<br>perseverai na oração.”</p>
+            <small>Romanos 12:12</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ministerios" style="background:#fff;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Ministérios</span>
+        <h2>Encontre seu lugar</h2>
+        <p>Temos espaços para todas as idades e dons. Venha servir conosco.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Famílias</h3>
+          <p>Encontros que fortalecem os laços familiares e o cuidado mútuo no dia a dia.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
+          <h3>Jovens</h3>
+          <p>Amizade, propósito e fé para a nova geração. Um sábado especial por mês.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+          <h3>Serviço social</h3>
+          <p>Ações solidárias, doações e apoio a quem mais precisa na nossa comunidade.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h3>Louvor</h3>
+          <p>Música que conduz a adoração. Ensaios abertos para quem quer participar.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+          <h3>Ensino</h3>
+          <p>Estudos bíblicos e discipulado para aprofundar o conhecimento da Palavra.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11a8 8 0 1 0-16 0c0 6.5 8 11 8 11z"/><circle cx="12" cy="11" r="3"/></svg></div>
+          <h3>Missões</h3>
+          <p>Levar esperança além das nossas portas, apoiando projetos e comunidades.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cultos" class="schedule">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Programação</span>
+        <h2>Horários dos nossos encontros</h2>
+        <p>Você é sempre bem-vindo. Chegue como está.</p>
+      </div>
+      <div class="schedule-grid">
+        <div class="slot">
+          <span class="day">Domingo</span>
+          <h3>Culto de Celebração</h3>
+          <p>18h — Adoração, Palavra e comunhão para toda a família.</p>
+        </div>
+        <div class="slot">
+          <span class="day">Quarta</span>
+          <h3>Estudo Bíblico</h3>
+          <p>20h — Mergulho na Palavra com espaço para perguntas.</p>
+        </div>
+        <div class="slot">
+          <span class="day">Sexta</span>
+          <h3>Noite de Oração</h3>
+          <p>19h30 — Um tempo de intercessão e busca pela presença de Deus.</p>
+        </div>
+        <div class="slot">
+          <span class="day">Sábado</span>
+          <h3>Encontro de Jovens</h3>
+          <p>19h — Amizade, música e fé para a nova geração.</p>
+        </div>
+        <div class="slot">
+          <span class="day">Domingo</span>
+          <h3>Escola Bíblica</h3>
+          <p>16h — Ensino por faixas de idade, do infantil ao adulto.</p>
+        </div>
+        <div class="slot">
+          <span class="day">Mensal</span>
+          <h3>Ação Social</h3>
+          <p>Datas divulgadas — Serviço e cuidado com a comunidade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contato">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>Venha nos conhecer</h2>
+        <p>Há um lugar para você aqui. Entre em contato, tire dúvidas ou apenas apareça — será uma alegria receber você.</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn" href="mailto:contato@comunidadedocalvario.com" style="background:#fff;color:var(--red);border-color:#fff;">Fale conosco</a>
+          <a class="btn" href="https://wa.me/" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="mark" aria-hidden="true">
+            <img src="logo.ico" alt="Logotipo Comunidade do Calvário" width="20" height="20" style="width:100%;height:100%;object-fit:cover;border-radius:11px;display:block;" />
+          </span>
+          Comunidade do Calvário
+        </div>
+        <p>Fé, comunhão e serviço. Um lugar para pertencer, crescer e servir juntos.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#ministerios">Ministérios</a></li>
+          <li><a href="#cultos">Cultos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:contato@comunidadedocalvario.com">contato@comunidadedocalvario.com</a></li>
+          <li><a href="tel:+5500000000000">(00) 00000-0000</a></li>
+          <li>Endereço a definir</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Comunidade do Calvário. Todos os direitos reservados.</span>
+      <span>Feito com fé ♥ · LocalHost_Company</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const btn = document.getElementById("menuBtn");
+  const links = document.getElementById("navLinks");
+  btn.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+  });
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    links.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+  }));
+</script>
+</body>
+</html>
