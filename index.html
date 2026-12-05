@@ -151,7 +151,9 @@
   .cta-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.4rem; align-items: center; }
   .cta-box h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
   .cta-box p { color: rgba(255,255,255,.9); max-width: 52ch; margin: 0 0 1.2rem; }
-  .cta-address { display: flex; gap: .7rem; align-items: flex-start; font-size: .98rem; line-height: 1.5; }
+  .cta-info { display: grid; gap: .9rem; margin: 0 0 1.6rem; }
+  .cta-info a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .cta-address { display: flex; gap: .7rem; align-items: flex-start; font-size: .98rem; line-height: 1.5; margin: 0; }
   .cta-address svg { flex: none; margin-top: 3px; }
   .cta-address strong { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.75); margin-bottom: .15rem; }
   .cta-map { border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); }
@@ -337,17 +339,33 @@
           <div>
             <h2>Venha nos conhecer</h2>
             <p>Há um lugar para você aqui. Entre em contato, tire dúvidas ou apenas apareça — será uma alegria receber você.</p>
-            <p class="cta-address">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>
-                <strong>Endereço</strong>
-                Rua Izabel dos Santos Silva, nº 37<br>
-                Jd. Antomar — Francisco Morato/SP
-              </span>
-            </p>
+            <div class="cta-info">
+              <p class="cta-address">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>
+                  <strong>Endereço</strong>
+                  Rua Izabel dos Santos Silva, nº 37<br>
+                  Jd. Antomar — Francisco Morato/SP
+                </span>
+              </p>
+              <p class="cta-address">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+                <span>
+                  <strong>E-mail</strong>
+                  <a href="mailto:calvario@cnpfile.cloud">calvario@cnpfile.cloud</a>
+                </span>
+              </p>
+              <p class="cta-address">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                <span>
+                  <strong>Telefone / WhatsApp</strong>
+                  <a href="https://wa.me/5511932379852">(11) 93237-9852</a>
+                </span>
+              </p>
+            </div>
             <div class="hero-actions" style="justify-content:flex-start;">
-              <a class="btn" href="mailto:contato@comunidadedocalvario.com" style="background:#fff;color:var(--red);border-color:#fff;">Fale conosco</a>
-              <a class="btn" href="https://wa.me/" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);">WhatsApp</a>
+              <a class="btn" href="mailto:calvario@cnpfile.cloud" style="background:#fff;color:var(--red);border-color:#fff;">Fale conosco</a>
+              <a class="btn" href="https://wa.me/5511932379852" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);">WhatsApp</a>
             </div>
           </div>
           <div class="cta-map">
@@ -383,9 +401,9 @@
       <div>
         <h4>Contato</h4>
         <ul>
-          <li><a href="mailto:contato@comunidadedocalvario.com">contato@comunidadedocalvario.com</a></li>
-          <li><a href="tel:+5500000000000">(00) 00000-0000</a></li>
-          <li>Endereço a definir</li>
+          <li><a href="mailto:calvario@cnpfile.cloud">calvario@cnpfile.cloud</a></li>
+          <li><a href="https://wa.me/5511932379852">(11) 93237-9852</a></li>
+          <li>Rua Izabel dos Santos Silva, nº 37 — Jd. Antomar, Francisco Morato/SP</li>
         </ul>
       </div>
     </div>
