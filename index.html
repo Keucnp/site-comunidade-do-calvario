@@ -143,13 +143,19 @@
   .cta { padding: 0 0 4.5rem; }
   .cta-box {
     background: linear-gradient(135deg, var(--red), var(--red-dark));
-    color: #fff; border-radius: 26px; padding: 3rem; text-align: center;
+    color: #fff; border-radius: 26px; padding: 3rem;
     position: relative; overflow: hidden;
   }
   .cta-box::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 10%, rgba(255,255,255,.18), transparent 40%); }
   .cta-box > * { position: relative; z-index: 1; }
+  .cta-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.4rem; align-items: center; }
   .cta-box h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
-  .cta-box p { color: rgba(255,255,255,.9); max-width: 52ch; margin: 0 auto 1.6rem; }
+  .cta-box p { color: rgba(255,255,255,.9); max-width: 52ch; margin: 0 0 1.2rem; }
+  .cta-address { display: flex; gap: .7rem; align-items: flex-start; font-size: .98rem; line-height: 1.5; }
+  .cta-address svg { flex: none; margin-top: 3px; }
+  .cta-address strong { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.75); margin-bottom: .15rem; }
+  .cta-map { border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); }
+  .cta-map iframe { display: block; width: 100%; height: 300px; border: 0; }
 
   /* Footer */
   footer { background: #141414; color: #cfcfcf; padding: 3rem 0 2rem; }
@@ -167,6 +173,7 @@
     .hero .wrap { grid-template-columns: 1fr; padding: 3.6rem 0; gap: 2rem; }
     .about-grid { grid-template-columns: 1fr; gap: 2rem; }
     .cards, .schedule-grid { grid-template-columns: 1fr 1fr; }
+    .cta-grid { grid-template-columns: 1fr; gap: 1.8rem; }
     .foot-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
@@ -326,11 +333,26 @@
   <section class="cta" id="contato">
     <div class="wrap">
       <div class="cta-box">
-        <h2>Venha nos conhecer</h2>
-        <p>Há um lugar para você aqui. Entre em contato, tire dúvidas ou apenas apareça — será uma alegria receber você.</p>
-        <div class="hero-actions" style="justify-content:center;">
-          <a class="btn" href="mailto:contato@comunidadedocalvario.com" style="background:#fff;color:var(--red);border-color:#fff;">Fale conosco</a>
-          <a class="btn" href="https://wa.me/" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);">WhatsApp</a>
+        <div class="cta-grid">
+          <div>
+            <h2>Venha nos conhecer</h2>
+            <p>Há um lugar para você aqui. Entre em contato, tire dúvidas ou apenas apareça — será uma alegria receber você.</p>
+            <p class="cta-address">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>
+                <strong>Endereço</strong>
+                Rua Izabel dos Santos Silva, nº 37<br>
+                Jd. Antomar — Francisco Morato/SP
+              </span>
+            </p>
+            <div class="hero-actions" style="justify-content:flex-start;">
+              <a class="btn" href="mailto:contato@comunidadedocalvario.com" style="background:#fff;color:var(--red);border-color:#fff;">Fale conosco</a>
+              <a class="btn" href="https://wa.me/" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);">WhatsApp</a>
+            </div>
+          </div>
+          <div class="cta-map">
+            <iframe src="https://www.google.com/maps?q=Rua%20Izabel%20dos%20Santos%20Silva%2C%2037%20-%20Jd.%20Antomar%2C%20Francisco%20Morato%20-%20SP&output=embed" title="Mapa com o endereço da Comunidade do Calvário" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
         </div>
       </div>
     </div>
