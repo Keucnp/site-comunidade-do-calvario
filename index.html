@@ -49,7 +49,8 @@
   .brand small { display: block; font-weight: 500; font-size: .72rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
   nav.links { display: flex; gap: 1.4rem; align-items: center; }
   nav.links a { color: var(--ink); font-weight: 600; font-size: .95rem; }
-  nav.links a.btn, nav.links a.btn:hover { color: #fff; }
+  nav.links a.btn:not(.ghost), nav.links a.btn:not(.ghost):hover { color: #fff; }
+  nav.links a.btn.ghost, nav.links a.btn.ghost:hover { color: var(--red); }
   nav.links a:hover { color: var(--red); }
   .btn {
     display: inline-flex; align-items: center; gap: .5rem;
@@ -206,6 +207,7 @@
       <a href="#ministerios">Ministérios</a>
       <a href="#cultos">Cultos</a>
       <a href="#contato">Contato</a>
+      <a class="btn ghost" href="https://sistema.cnpfile.top/" target="_blank" rel="noopener">Acessar sistema</a>
       <a class="btn" href="#contato">Visite-nos</a>
     </nav>
   </div>
@@ -220,6 +222,7 @@
         <p>Somos a Comunidade do Calvário. Um espaço para crescer na fé, servir ao próximo e caminhar juntos — do jeito que você é.</p>
         <div class="hero-actions">
           <a class="btn ghost" href="#cultos">Ver horários dos cultos</a>
+          <a class="btn" href="https://sistema.cnpfile.top/" target="_blank" rel="noopener" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)">Acessar sistema</a>
           <a class="btn" href="#contato" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)">Quero participar</a>
         </div>
       </div>
@@ -396,6 +399,7 @@
           <li><a href="#ministerios">Ministérios</a></li>
           <li><a href="#cultos">Cultos</a></li>
           <li><a href="#contato">Contato</a></li>
+          <li><a href="https://sistema.cnpfile.top/" target="_blank" rel="noopener">Acessar sistema</a></li>
         </ul>
       </div>
       <div>
